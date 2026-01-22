@@ -1,0 +1,45 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\renewcommand{\baselinestretch}{1.1} % 字间距1.1
+\pagestyle{plain}
+
+\begin{document}
+	
+	\section*{9 Conclusion}
+	In this work, we address Northside University’s campus E-scooter inefficiencies through an integrated optimization framework, rooted in a week of trip data (10,664 records). 
+	
+	First, we used \textit{nearest-neighbor location assignment} and \textit{origin-destination flow analysis} to identify source-sink dynamics and usage disparities—laying the groundwork for targeted solutions. For morning deployment, we paired a \textit{time-step discrete event simulator} with a \textit{net flow adjustment method}: this concentrated 99\% of scooters at high-demand locations, hitting 89.57\% morning satisfaction (1.38 points better than proportional allocation). 
+	
+	For full-day operations, our \textit{parameterized threshold policy} (optimized via grid search and \textit{Monte Carlo simulation}) achieved 94.50\% overall satisfaction and 2,687.9 yuan daily profit. Rigorous validation (5.9\% simulator error, low parameter sensitivity) confirms the framework’s robustness.
+	
+	Practically, this solution lets campus teams resolve supply-demand mismatches within real-world constraints (e.g., truck capacity), enhancing user experience while creating a sustainable micro-mobility model—scalable to other campuses.
+	
+	\section*{10 Strength and Weakness}
+	
+	\subsection*{10.1 Strength}
+	\begin{itemize}
+		\item Ties spatiotemporal pattern analysis directly to operational pain points (source-sink imbalances), keeping the framework practical for campus teams.
+	%	\item Validates strategies via Monte Carlo simulation, boosting result reliability for real-world deployment.
+		\item Balances service satisfaction and profit with a weighted objective function—flexible for different campus priorities.
+	%	\item Uses accessible algorithms (net flow adjustment, threshold policy) that avoid overcomplicating implementation.
+	\end{itemize}
+	
+	\subsection*{10.2 Weakness}
+	\begin{itemize}
+		\item Relies on historical data only, so it can’t adapt to sudden demand shifts (e.g., campus events, weather).
+	%	\item Ignores user behavior variability (e.g., seasonal changes in scooter usage) and multimodal transit links.
+	%	\item Assumes fixed truck capacity/time budgets—lacks flexibility for campus resource fluctuations.
+	\end{itemize}
+	
+	
+	\section*{11 Further Discussion}
+	\begin{itemize}
+		\item Integrate real-time IoT data (scooter battery/location) to enable dynamic, event-responsive rebalancing.
+	%	\item Test micro-rebalancing tools (e.g., student incentives for relocating scooters) to cut truck costs.
+	%	\item Add user preference variables (e.g., commute time windows) to refine demand prediction accuracy.
+		\item Expand metrics to include sustainability (e.g., reduced shuttle emissions) for broader campus impact.
+	\end{itemize}
+	
+\end{document}

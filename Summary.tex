@@ -1,0 +1,37 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\renewcommand{\baselinestretch}{1.1}
+\pagestyle{plain}
+
+% 标题居中、加大字号的设置
+\title{\fontsize{20pt}{22pt}\selectfont Optimizing E-Scooter Deployment on Campus:\\ The Last Mile Problem}
+\date{} % 隐藏日期
+
+\begin{document}
+	\maketitle
+	
+	% Abstract 居中加粗
+	\begin{center}
+		\vspace{-4.5em} % 进一步缩减空白
+		\fontsize{16pt}{18pt}\bfseries Summary % Summary字体加大至14pt
+	\end{center}
+	
+Northside University’s 500 campus E-scooters face tough operational snags—mornings run short at dorms, afternoons pile up at academic buildings, and only 75.62\% of demand gets met. We tackle this with an \textbf{integrated optimization framework}, using a week of trip data (10,664 records, Oct 13–19, 2025) to boost service quality and profits.
+
+For \textbf{Task 1}, we analyze spatiotemporal usage patterns. With \textbf{nearest-neighbor location assignment} and \textbf{origin-destination flow analysis}, we spot big weekday-weekend differences (588 vs. 26 trips/day) and clear \textbf{source-sink dynamics}: dorms have a net outflow of 409 trips/day, while academic buildings see a 550 trips/day net inflow. These insights lay the groundwork for our strategies.
+
+For \textbf{Task 2}, we optimize morning deployment with a \textbf{time-step discrete event simulator} (using Poisson-distributed demand and multinomial vehicle flows). We propose a \textbf{net flow adjustment method},which cuts redundant allocations to sink locations and funnels 99\% of scooters to sources. \textbf{Monte Carlo simulation} (100 runs) proves it hits 89.57\% morning satisfaction—1.38 percentage points higher than proportional allocation.
+
+For \textbf{Task 3}, we design a dynamic rebalancing system with a \textbf{parameterized threshold policy}. It triggers truck-based repositioning when supply-demand gaps cross set limits, considering real-world constraints (120-minute time budget, 25-scooter truck capacity). We optimize the objective function,via \textbf{grid search} (16,128 parameter combinations) and Monte Carlo evaluation. The optimal strategy ($\alpha=0.7$, 6 daily triggers) achieves 94.50\% satisfaction and 2,687.9 yuan daily profit. Sensitivity analysis shows a strategy shift at $\alpha=0.3$ and diminishing returns beyond $\alpha=0.7$.
+
+We validate the model thoroughly—Poisson demand fits, O-D transition probabilities are stable, and the simulator has a 5.9\% mean absolute error. Sensitivity checks confirm low parameter sensitivity and high robustness. Finally, we craft a practical memo for campus services, outlining phased implementation to refine E-scooter deployment and rebalancing.
+
+\vspace{0.5cm}
+\noindent \textbf{Keywords}: E-scooter Sharing, Dynamic Rebalancing, Net Flow Adjustment, Threshold Policy, Monte Carlo Simulation, Operational Optimization
+	
+\end{document}

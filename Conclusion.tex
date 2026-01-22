@@ -1,0 +1,26 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\renewcommand{\baselinestretch}{1.5}
+\pagestyle{plain}
+
+\begin{document}
+	
+	% 章节标题格式（与图片一致）
+	\section*{10 \quad Conclusion}
+	
+	This paper addresses the scheduling problem of campus electric scooters. First, we constructed an \textbf{origin-destination (O-D) flow model} and a \textbf{source-sink analysis model} to accurately capture supply-demand patterns, and visualized the spatial distribution using a \textbf{net flow analysis model}.
+	
+	Second, we proposed a Poisson distribution modeling approach suitable for sparse random events to describe demand, and constructed a \textbf{state transition model} based on the O-D matrix to simulate vehicle movement. The average satisfaction rate was then calculated via Monte Carlo simulation. Compared with traditional methods such as proportional allocation and grid search, the newly proposed \textbf{net flow adjustment method} (Equation \ref{eq:netflow}) significantly improved the satisfaction rate, increasing it from \textbf{88.19\%} to \textbf{89.57\%}.
+	
+	We then designed a \textbf{parameterized threshold strategy}, where the optimal parameters adjust systematically as $\alpha$ increases. Sensitivity analysis revealed that the strategy switches its mechanism at $\alpha=0.3$, and exhibits diminishing returns when $\alpha>0.7$. The objective function was optimized via grid search, and a two-stage Monte Carlo evaluation was employed to determine an acceptable optimization range.
+	
+	Ultimately, the optimal rebalancing strategy (with $\alpha=0.7$) achieved an overall daily satisfaction rate of \textbf{94.50\%} and a daily profit of \textbf{¥2,687.9}, which are \textbf{18.88 percentage points} and \textbf{¥325.2} higher than the baseline without rebalancing, respectively. This approach resolves the supply-demand imbalance without requiring additional vehicles, making it well-suited for campus scenarios with low cost and high feasibility.
+	
+	Notably, the model does not currently account for the impact of weather on riding demand; future work can incorporate weather factors to refine the demand model. This model can provide a reference for campus transportation services and shared mobility platform scheduling, demonstrating broad application potential.
+	
+\end{document}
